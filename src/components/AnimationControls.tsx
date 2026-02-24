@@ -1,4 +1,5 @@
 import React from 'react';
+import { MdPlayArrow, MdPause, MdSkipNext } from 'react-icons/md';
 import { STROKE_COLORS } from '../constants/strokeColors';
 
 interface AnimationControlsProps {
@@ -8,6 +9,7 @@ interface AnimationControlsProps {
   strokeStartRatios?: number[];
   onProgressChange: (value: number) => void;
   onTogglePlay: () => void;
+  onStepPlay: () => void;
 }
 
 function PinIcon({ color }: { color: string }) {
@@ -27,7 +29,15 @@ export function AnimationControls({
   strokeStartRatios,
   onProgressChange,
   onTogglePlay,
+  onStepPlay,
 }: AnimationControlsProps) {
+  const buttonClass = (isDisabled: boolean) =>
+    `w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-sm transition-all ${
+      isDisabled
+        ? 'bg-kana-border text-kana-muted opacity-50 cursor-not-allowed'
+        : 'bg-kana-accent text-white hover:bg-[#4a78b4] active:scale-95'
+    }`;
+
   return (
     <div className="flex items-center gap-4">
       <div className="relative flex-1">
@@ -70,27 +80,30 @@ export function AnimationControls({
           style={{ '--progress': progress } as React.CSSProperties}
         />
       </div>
-      <button
-        className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-sm transition-all ${
-          disabled
-            ? 'bg-kana-border text-kana-muted opacity-50 cursor-not-allowed'
-            : 'bg-kana-accent text-white hover:bg-[#4a78b4] active:scale-95'
-        }`}
-        onClick={onTogglePlay}
-        disabled={disabled}
-        aria-label={isPlaying ? '一時停止' : '再生'}
-      >
-        {isPlaying ? (
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <rect x="5" y="4" width="4" height="16" rx="1" />
-            <rect x="15" y="4" width="4" height="16" rx="1" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <polygon points="5,3 19,12 5,21" />
-          </svg>
-        )}
-      </button>
+      {/* ボタングループ */}
+      <div className="flex items-center gap-2">
+        <button
+          className={buttonClass(disabled)}
+          onClick={onTogglePlay}
+          disabled={disabled}
+          aria-label={isPlaying ? '一時停止' : '再生'}
+        >
+          {isPlaying ? (
+            <MdPause size={24} />
+          ) : (
+            <MdPlayArrow size={24} />
+          )}
+        </button>
+        <button
+          className={buttonClass(disabled || progress >= 1.0)}
+          onClick={onStepPlay}
+          disabled={disabled || progress >= 1.0}
+          aria-label="次の画まで再生"
+          title="次の画まで再生"
+        >
+          <MdSkipNext size={24} />
+        </button>
+      </div>
     </div>
   );
 }

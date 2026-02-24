@@ -34,6 +34,13 @@ export default function App() {
     }
   }, [selectedChar]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ステップ再生: 次の画の開始位置まで再生して停止
+  const handleStepPlay = useCallback(() => {
+    if (progress >= 1.0) return;
+    const nextRatio = strokeStartRatios.find(r => r > progress + 0.001);
+    play(progress, nextRatio ?? 1.0);
+  }, [progress, strokeStartRatios, play]);
+
   return (
     <div className="flex flex-col h-screen md:h-[calc(100vh-3rem)] max-w-[800px] mx-auto md:shadow-md md:rounded-2xl md:my-6 bg-kana-surface overflow-hidden">
       {/* 上段: アニメーション表示（固定） */}
@@ -57,6 +64,7 @@ export default function App() {
           strokeStartRatios={strokeStartRatios}
           onProgressChange={setProgress}
           onTogglePlay={togglePlay}
+          onStepPlay={handleStepPlay}
         />
       </section>
 
