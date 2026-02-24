@@ -8,45 +8,60 @@
 
 ## フェーズ2: データ準備
 
-- [ ] `scripts/downloadKanjivg.mjs` 作成
+- [x] `scripts/downloadKanjivg.mjs` 作成
   - ひらがな・カタカナ92文字のSVGをKanjiVGからダウンロード
   - `public/kanjivg/` に配置
-- [ ] スクリプト実行・SVGファイル確認
+- [x] スクリプト実行・SVGファイル確認
 
 ## フェーズ3: データ定義
 
-- [ ] `src/data/kanaData.ts` 作成
+- [x] `src/data/kanaData.ts` 作成
   - ひらがな・カタカナのUnicode対応表
   - あいうえお順の行データ
 
 ## フェーズ4: コアロジック
 
-- [ ] `src/hooks/useAnimation.ts` 作成
+- [x] `src/hooks/useAnimation.ts` 作成
   - requestAnimationFrameを使ったアニメーションループ
   - play/pause/reset/setProgress
 
 ## フェーズ5: コンポーネント実装
 
-- [ ] `src/components/KanaAnimator.tsx`
+- [x] `src/components/KanaAnimator.tsx`
   - SVGフェッチ・パース
   - ガイド表示 + カラーアニメーション表示
-- [ ] `src/components/AnimationControls.tsx`
+- [x] `src/components/AnimationControls.tsx`
   - スライダー + 再生/一時停止ボタン
-- [ ] `src/components/KanaGrid.tsx`
+- [x] `src/components/KanaGrid.tsx`
   - タブ切り替え + 文字グリッド
 
 ## フェーズ6: App統合・スタイリング
 
-- [ ] `src/App.tsx` 書き換え
-- [ ] `src/App.css` 書き換え（柔らかいカラーテーマ）
-- [ ] `src/index.css` 書き換え（ベーススタイル）
-- [ ] `index.html` 更新（タイトル等）
+- [x] `src/App.tsx` 書き換え
+- [x] `src/App.css` 書き換え（柔らかいカラーテーマ）
+- [x] `src/index.css` 書き換え（ベーススタイル）
+- [x] `index.html` 更新（タイトル等）
 
-## フェーズ7: 動作確認
+## フェーズ7: UI改善・Tailwind移行
+
+- [x] 初期状態を無選択に変更（`selectedChar: KanaChar | null`）
+  - タブ切り替え時も選択をクリア
+  - 文字未選択時はプレースホルダー表示
+  - コントロールを disabled 化
+- [x] 全幅正方形ボタン（`flex-1 aspect-square`）に変更
+- [x] Tailwind CSS v4 全面導入（`@tailwindcss/vite`）
+  - `@theme` でカスタムカラー定義
+  - `App.css` を削除し Tailwind クラスに移行
+- [x] 描画距離比例アニメーション実装
+  - 各ストロークのパス長に比例した時間を割り当て
+  - 長短混在でも一定速度で描画
+
+## フェーズ8: 動作確認
 
 - [ ] `npm run dev` で動作確認
 - [ ] レスポンシブ確認
 - [ ] 主要文字のアニメーション確認
+- [ ] 初期状態・タブ切り替え・文字選択フローの確認
 
 ## 技術的決定事項
 

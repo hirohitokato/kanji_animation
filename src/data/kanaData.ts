@@ -14,7 +14,7 @@ function toUnicode(codepoint: number): string {
 
 export const hiraganaRows: KanaRow[] = [
   {
-    rowName: 'あ行',
+    rowName: 'あ',
     chars: [
       { char: 'あ', unicode: toUnicode(0x3042) },
       { char: 'い', unicode: toUnicode(0x3044) },
@@ -24,7 +24,7 @@ export const hiraganaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'か行',
+    rowName: 'か',
     chars: [
       { char: 'か', unicode: toUnicode(0x304b) },
       { char: 'き', unicode: toUnicode(0x304d) },
@@ -34,7 +34,7 @@ export const hiraganaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'さ行',
+    rowName: 'さ',
     chars: [
       { char: 'さ', unicode: toUnicode(0x3055) },
       { char: 'し', unicode: toUnicode(0x3057) },
@@ -44,7 +44,7 @@ export const hiraganaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'た行',
+    rowName: 'た',
     chars: [
       { char: 'た', unicode: toUnicode(0x305f) },
       { char: 'ち', unicode: toUnicode(0x3061) },
@@ -54,7 +54,7 @@ export const hiraganaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'な行',
+    rowName: 'な',
     chars: [
       { char: 'な', unicode: toUnicode(0x306a) },
       { char: 'に', unicode: toUnicode(0x306b) },
@@ -64,7 +64,7 @@ export const hiraganaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'は行',
+    rowName: 'は',
     chars: [
       { char: 'は', unicode: toUnicode(0x306f) },
       { char: 'ひ', unicode: toUnicode(0x3072) },
@@ -74,7 +74,7 @@ export const hiraganaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'ま行',
+    rowName: 'ま',
     chars: [
       { char: 'ま', unicode: toUnicode(0x307e) },
       { char: 'み', unicode: toUnicode(0x307f) },
@@ -84,7 +84,7 @@ export const hiraganaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'や行',
+    rowName: 'や',
     chars: [
       { char: 'や', unicode: toUnicode(0x3084) },
       { char: 'ゆ', unicode: toUnicode(0x3086) },
@@ -92,7 +92,7 @@ export const hiraganaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'ら行',
+    rowName: 'ら',
     chars: [
       { char: 'ら', unicode: toUnicode(0x3089) },
       { char: 'り', unicode: toUnicode(0x308a) },
@@ -102,7 +102,7 @@ export const hiraganaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'わ行',
+    rowName: 'わ',
     chars: [
       { char: 'わ', unicode: toUnicode(0x308f) },
       { char: 'を', unicode: toUnicode(0x3092) },
@@ -113,7 +113,7 @@ export const hiraganaRows: KanaRow[] = [
 
 export const katakanaRows: KanaRow[] = [
   {
-    rowName: 'ア行',
+    rowName: 'ア',
     chars: [
       { char: 'ア', unicode: toUnicode(0x30a2) },
       { char: 'イ', unicode: toUnicode(0x30a4) },
@@ -123,7 +123,7 @@ export const katakanaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'カ行',
+    rowName: 'カ',
     chars: [
       { char: 'カ', unicode: toUnicode(0x30ab) },
       { char: 'キ', unicode: toUnicode(0x30ad) },
@@ -133,7 +133,7 @@ export const katakanaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'サ行',
+    rowName: 'サ',
     chars: [
       { char: 'サ', unicode: toUnicode(0x30b5) },
       { char: 'シ', unicode: toUnicode(0x30b7) },
@@ -143,7 +143,7 @@ export const katakanaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'タ行',
+    rowName: 'タ',
     chars: [
       { char: 'タ', unicode: toUnicode(0x30bf) },
       { char: 'チ', unicode: toUnicode(0x30c1) },
@@ -153,7 +153,7 @@ export const katakanaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'ナ行',
+    rowName: 'ナ',
     chars: [
       { char: 'ナ', unicode: toUnicode(0x30ca) },
       { char: 'ニ', unicode: toUnicode(0x30cb) },
@@ -163,7 +163,7 @@ export const katakanaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'ハ行',
+    rowName: 'ハ',
     chars: [
       { char: 'ハ', unicode: toUnicode(0x30cf) },
       { char: 'ヒ', unicode: toUnicode(0x30d2) },
@@ -173,7 +173,7 @@ export const katakanaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'マ行',
+    rowName: 'マ',
     chars: [
       { char: 'マ', unicode: toUnicode(0x30de) },
       { char: 'ミ', unicode: toUnicode(0x30df) },
@@ -183,7 +183,7 @@ export const katakanaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'ヤ行',
+    rowName: 'ヤ',
     chars: [
       { char: 'ヤ', unicode: toUnicode(0x30e4) },
       { char: 'ユ', unicode: toUnicode(0x30e6) },
@@ -191,7 +191,7 @@ export const katakanaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'ラ行',
+    rowName: 'ラ',
     chars: [
       { char: 'ラ', unicode: toUnicode(0x30e9) },
       { char: 'リ', unicode: toUnicode(0x30ea) },
@@ -201,7 +201,7 @@ export const katakanaRows: KanaRow[] = [
     ],
   },
   {
-    rowName: 'ワ行',
+    rowName: 'ワ',
     chars: [
       { char: 'ワ', unicode: toUnicode(0x30ef) },
       { char: 'ヲ', unicode: toUnicode(0x30f2) },

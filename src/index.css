@@ -1,42 +1,29 @@
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@import "tailwindcss";
+
+@theme {
+  --color-kana-bg: #f5f2ed;
+  --color-kana-surface: #ffffff;
+  --color-kana-surface-alt: #faf8f5;
+  --color-kana-border: #e4dfd8;
+  --color-kana-text: #4a4540;
+  --color-kana-muted: #9a9590;
+  --color-kana-accent: #6090c8;
+  --color-kana-accent-light: #e8f0fa;
+  --color-kana-selected: #ddeaf8;
+  --color-kana-guide: #d0ccca;
 }
 
-:root {
-  --color-bg: #f5f2ed;
-  --color-surface: #ffffff;
-  --color-surface-alt: #faf8f5;
-  --color-border: #e4dfd8;
-  --color-text: #4a4540;
-  --color-text-muted: #9a9590;
-  --color-accent: #6090c8;
-  --color-accent-light: #e8f0fa;
-  --color-selected-bg: #ddeaf8;
-  --color-selected-border: #6090c8;
-  --color-tab-active-bg: #ffffff;
-  --color-tab-active-border: #6090c8;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 4px rgba(0,0,0,0.08);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
-
+/* ベーススタイル (Tailwind preflight の補足) */
+html {
   font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Meiryo', system-ui, sans-serif;
   font-size: 16px;
-  color: var(--color-text);
-  background-color: var(--color-bg);
+  color: var(--color-kana-text);
+  background-color: var(--color-kana-bg);
   -webkit-font-smoothing: antialiased;
 }
 
-body {
-  min-height: 100vh;
-  background-color: var(--color-bg);
-}
-
 a {
-  color: var(--color-accent);
+  color: var(--color-kana-accent);
   text-decoration: underline;
 }
 a:hover {
@@ -46,6 +33,48 @@ a:hover {
 button {
   cursor: pointer;
   font-family: inherit;
+}
+
+/* スライダーカスタム CSS (Tailwind で表現不可な部分のみ残す) */
+.progress-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--color-kana-accent) 0%,
+    var(--color-kana-accent) calc(var(--progress, 0) * 100%),
+    var(--color-kana-border) calc(var(--progress, 0) * 100%),
+    var(--color-kana-border) 100%
+  );
+}
+.progress-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-kana-accent);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.progress-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 8px rgba(96,144,200,0.4);
+}
+.progress-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-kana-accent);
   border: none;
-  background: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+.progress-slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }

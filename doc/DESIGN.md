@@ -15,8 +15,7 @@ kana_animation/
 │   │   └── KanaGrid.tsx        # 文字一覧グリッド
 │   ├── hooks/
 │   │   └── useAnimation.ts     # アニメーション制御ロジック
-│   ├── App.tsx           # メインコンポーネント
-│   ├── App.css           # メインスタイル
+│   ├── App.tsx           # メインコンポーネント（Tailwind クラス）
 │   └── main.tsx          # エントリーポイント
 ├── scripts/
 │   └── downloadKanjivg.mjs  # SVGダウンロードスクリプト
@@ -75,10 +74,13 @@ export const katakanaRows: KanaRow[];
 ### 3.1 App.tsx（メインコンポーネント）
 
 **状態:**
-- `selectedChar: KanaChar` - 現在選択されている文字
+- `selectedChar: KanaChar | null` - 現在選択されている文字（未選択時は null）
 - `activeTab: 'hiragana' | 'katakana'` - アクティブなタブ
 - `progress: number` - アニメーション位置 (0.0-1.0)
 - `isPlaying: boolean` - 再生状態
+
+**タブ切り替え時の動作:**
+- `setSelectedChar(null)` で選択をクリアする（自動選択しない）
 
 **レイアウト:**
 ```
@@ -100,10 +102,15 @@ export const katakanaRows: KanaRow[];
 **Props:**
 ```typescript
 interface KanaAnimatorProps {
-  kanaChar: KanaChar;
+  kanaChar: KanaChar | null;
   progress: number;  // 0.0-1.0
 }
 ```
+
+**null 時の動作:**
+- フック（useEffect, useLayoutEffect, useState）は常に呼び出す（React rules of hooks 遵守）
+- `kanaChar === null` の場合、useEffect 内でストロークをクリアして早期リターン
+- JSX はプレースホルダー（「文字を選んでください」）を表示
 
 **処理フロー:**
 1. `kanaChar.unicode` からSVGファイルを `/kanjivg/${unicode}.svg` でフェッチ
@@ -112,11 +119,16 @@ interface KanaAnimatorProps {
 4. ガイドSVG（グレー、全パスを透過表示）をレンダリング
 5. `progress` に基づいて各パスの `stroke-dashoffset` を計算してレンダリング
 
-**アニメーション計算:**
+**アニメーション計算（描画距離比例）:**
 ```
-各ストローク i (0-indexed, 全画数N) について:
-  strokeProgress = clamp(progress * N - i, 0.0, 1.0)
-  dashOffset = pathLength * (1.0 - strokeProgress)
+totalLength = sum(pathLengths)
+cumulative[i] = sum(pathLengths[0..i])
+
+各ストローク i について:
+  startRatio = (i > 0 ? cumulative[i-1] : 0) / totalLength
+  endRatio   = cumulative[i] / totalLength
+  strokeProgress = clamp((progress - startRatio) / (endRatio - startRatio), 0, 1)
+  dashOffset = pathLength * (1 - strokeProgress)
 ```
 
 **SVG構造の読み方:**
@@ -140,6 +152,7 @@ KanjiVGのSVGは以下のような構造:
 interface AnimationControlsProps {
   progress: number;
   isPlaying: boolean;
+  disabled?: boolean;          // 未選択時に true → スライダー・ボタンを非活性化
   onProgressChange: (value: number) => void;
   onTogglePlay: () => void;
 }
@@ -151,10 +164,15 @@ interface AnimationControlsProps {
 ```typescript
 interface KanaGridProps {
   rows: KanaRow[];
-  selectedChar: KanaChar;
+  selectedChar: KanaChar | null;  // null = 未選択
   onSelectChar: (char: KanaChar) => void;
 }
 ```
+
+**ボタンレイアウト:**
+- 各行に `flex flex-1 gap-1` のコンテナを配置
+- 各ボタンに `flex-1 aspect-square` を適用 → 行幅を等分した正方形ボタン
+- 5文字行と3文字行はそれぞれ異なるサイズになる（行内での等分）
 
 ## 4. useAnimation フック
 
@@ -216,20 +234,37 @@ KanjiVGのSVGは109x109のビューポートを持つ。
 - アニメーションはrequestAnimationFrameを使用
 - SVGのpathLengthはSVGDOMのgetTotalLength()で取得（ブラウザに計算を委譲）
 
-## 8. レスポンシブ対応
+## 8. スタイリング
 
+### Tailwind CSS v4
+
+Tailwind CSS v4 を `@tailwindcss/vite` プラグイン経由で導入。
+
+**index.css の構成:**
 ```css
-/* アニメーション表示エリア */
-.animator-area {
-  width: min(80vw, 300px);
-  height: min(80vw, 300px);
+@import "tailwindcss";
+
+@theme {
+  /* カスタムカラー変数（Tailwind クラスとして使用可能）*/
+  --color-kana-bg: #f5f2ed;
+  --color-kana-surface: #ffffff;
+  /* ...等 */
 }
 
-/* 文字グリッドのボタンサイズ */
-@media (max-width: 600px) {
-  .kana-btn { font-size: 1.2rem; padding: 6px; }
-}
-@media (min-width: 601px) {
-  .kana-btn { font-size: 1.5rem; padding: 8px; }
-}
+/* スライダーのみカスタム CSS で維持（ブラウザ固有擬似要素のため）*/
+.progress-slider { ... }
 ```
+
+**カスタムカラーの使用例:**
+- `bg-kana-accent` → `background-color: #6090c8`
+- `text-kana-muted` → `color: #9a9590`
+- `border-kana-border` → `border-color: #e4dfd8`
+
+### レスポンシブ対応
+
+アニメーション表示エリア:
+```
+w-[min(60vw,260px)] h-[min(60vw,260px)]
+```
+
+文字グリッドのボタン: `flex-1 aspect-square` で行内自動サイズ調整
