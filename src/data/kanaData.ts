@@ -5,7 +5,7 @@ export interface KanaChar {
 
 export interface KanaRow {
   rowName: string;
-  chars: KanaChar[];
+  chars: (KanaChar | null)[]; // null = 空白セル
 }
 
 function toUnicode(codepoint: number): string {
@@ -87,7 +87,9 @@ export const hiraganaRows: KanaRow[] = [
     rowName: 'や',
     chars: [
       { char: 'や', unicode: toUnicode(0x3084) },
+      null,
       { char: 'ゆ', unicode: toUnicode(0x3086) },
+      null,
       { char: 'よ', unicode: toUnicode(0x3088) },
     ],
   },
@@ -105,8 +107,20 @@ export const hiraganaRows: KanaRow[] = [
     rowName: 'わ',
     chars: [
       { char: 'わ', unicode: toUnicode(0x308f) },
+      null,
+      null,
+      null,
       { char: 'を', unicode: toUnicode(0x3092) },
+    ],
+  },
+  {
+    rowName: 'ん',
+    chars: [
       { char: 'ん', unicode: toUnicode(0x3093) },
+      null,
+      null,
+      null,
+      null,
     ],
   },
 ];
@@ -186,7 +200,9 @@ export const katakanaRows: KanaRow[] = [
     rowName: 'ヤ',
     chars: [
       { char: 'ヤ', unicode: toUnicode(0x30e4) },
+      null,
       { char: 'ユ', unicode: toUnicode(0x30e6) },
+      null,
       { char: 'ヨ', unicode: toUnicode(0x30e8) },
     ],
   },
@@ -204,8 +220,20 @@ export const katakanaRows: KanaRow[] = [
     rowName: 'ワ',
     chars: [
       { char: 'ワ', unicode: toUnicode(0x30ef) },
+      null,
+      null,
+      null,
       { char: 'ヲ', unicode: toUnicode(0x30f2) },
+    ],
+  },
+  {
+    rowName: 'ン',
+    chars: [
       { char: 'ン', unicode: toUnicode(0x30f3) },
+      null,
+      null,
+      null,
+      null,
     ],
   },
 ];
