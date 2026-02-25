@@ -136,7 +136,7 @@ export function KanaAnimator({ kanaChar, progress, onStrokeStartRatios }: KanaAn
             fontSize="12"
             fill="#a8a4a0"
           >
-            文字を選んで
+            もじ を えらんで
           </text>
           <text
             x="54.5"
